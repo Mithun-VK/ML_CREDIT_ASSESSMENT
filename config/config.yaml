@@ -1,0 +1,194 @@
+# Enhanced AI Credit Scoring System Configuration with ML Integration
+
+# Application Settings
+app:
+  name: "AI Credit Scoring System"
+  version: "2.0.0"
+  debug: false
+  environment: "production"
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  cors_origins:
+    - "https://yourdomain.com"
+    - "https://api.yourdomain.com"
+  rate_limit:
+    requests_per_minute: 100
+    burst_size: 20
+
+# Database Configuration
+database:
+  postgres_host: "localhost"
+  postgres_port: 5432
+  postgres_username: "postgres"
+  postgres_password: "mithun"
+  postgres_database: "credit_scoring_db"
+  
+  mongodb_host: "localhost"
+  mongodb_port: 27017
+  mongodb_username: ""
+  mongodb_password: ""
+  mongodb_database: "credit_scoring_mongo"
+  
+  redis_host: "localhost"
+  redis_port: 6379
+  redis_database: 0
+  redis_password: "${REDIS_PASSWORD}"
+
+# Security Configuration
+security:
+  secret_key: "${SECRET_KEY}"
+  jwt_algorithm: "HS256"
+  jwt_expiration_minutes: 60
+  encryption_key: "${ENCRYPTION_KEY}"
+  password_hash_rounds: 12
+
+# Enhanced Model Configuration with ML Integration
+model:
+  default_model: "xgboost"
+  model_path: "/app/data/models/"
+  feature_store_path: "/app/data/features/"
+  prediction_threshold: 0.5
+  explanation_method: "shap"
+  model_version: "2.0.0"
+  
+  # Model Registry Configuration
+  registry:
+    path: "/app/data/models/registry"
+    max_versions: 10
+    auto_promote_threshold: 0.85
+  
+  # Feature Engineering Configuration
+  features:
+    gst_features_enabled: true
+    upi_features_enabled: true
+    bank_features_enabled: true
+    interaction_features_enabled: true
+    polynomial_features_enabled: false
+    max_features: 100
+  
+  # XGBoost Configuration
+  xgboost_params:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 1
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    random_state: 42
+    verbosity: 0
+  
+  # LightGBM Configuration
+  lightgbm_params:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_samples: 20
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    random_state: 42
+    verbosity: -1
+  
+  # SHAP Explainer Configuration
+  explainer:
+    background_sample_size: 100
+    max_explanation_features: 20
+    cache_explanations: true
+    explanation_timeout: 30
+
+# Enhanced Data Source Configuration
+data_sources:
+  gst_api:
+    base_url: "https://api.gst.gov.in"
+    api_key: "${GST_API_KEY}"
+    timeout: 30
+    retry_attempts: 3
+    rate_limit: 100
+  
+  upi_api:
+    base_url: "https://api.upi.gov.in"
+    api_key: "${UPI_API_KEY}"
+    timeout: 30
+    retry_attempts: 3
+    rate_limit: 50
+  
+  bank_api:
+    base_url: "https://api.bankstatement.com"
+    api_key: "${BANK_API_KEY}"
+    timeout: 45
+    retry_attempts: 2
+
+# Data Validation Configuration
+validation:
+  default_level: "moderate"
+  enable_anomaly_detection: true
+  quality_threshold: 0.6
+  completeness_threshold: 0.7
+  consistency_threshold: 0.8
+
+# ML Training Configuration
+training:
+  auto_retrain: true
+  retrain_interval_days: 30
+  validation_split: 0.2
+  test_split: 0.1
+  cross_validation_folds: 5
+  early_stopping_rounds: 50
+  
+  # Hyperparameter Tuning
+  hyperparameter_tuning:
+    enabled: true
+    method: "optuna"
+    n_trials: 100
+    timeout_minutes: 120
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "json"
+  file: "/app/logs/credit_scoring.log"
+  max_file_size: 100MB
+  backup_count: 10
+  
+  # ML-specific logging
+  ml_logging:
+    log_predictions: true
+    log_explanations: false
+    log_feature_importance: true
+
+# Cache Configuration
+cache:
+  default_ttl: 3600  # 1 hour
+  model_cache_ttl: 86400  # 24 hours
+  explanation_cache_ttl: 1800  # 30 minutes
+  feature_cache_ttl: 7200  # 2 hours
+
+# Monitoring Configuration
+monitoring:
+  prometheus_port: 9090
+  health_check_interval: 30
+  metrics_enabled: true
+  
+  # ML Monitoring
+  model_monitoring:
+    drift_detection: true
+    performance_tracking: true
+    alert_threshold: 0.05
+    
+# Performance Configuration
+performance:
+  max_batch_size: 100
+  prediction_timeout: 30
+  explanation_timeout: 60
+  feature_extraction_timeout: 45
+  
+  # Async Configuration
+  async_workers: 4
+  queue_size: 1000
